@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>金年会 · 信息整理与延伸阅读</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f4f2ec;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      color: #2c2b28;
+      padding: 0;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #1e1e1c 0%, #2b2a27 100%);
+      color: #eae7df;
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero .sub {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: #cbc6b9;
+      max-width: 680px;
+      margin: 0 auto 0.5rem;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+    }
+
+    .meta {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      color: #807b72;
+      border-bottom: 1px solid #d9d4cb;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .meta span::before {
+      content: "•";
+      margin-right: 0.5rem;
+      color: #b8a89a;
+    }
+
+    .meta span:first-child::before {
+      content: "";
+      margin-right: 0;
+    }
+
+    .article-body p {
+      margin-bottom: 1.6rem;
+      font-size: 1rem;
+    }
+
+    .article-body strong {
+      font-weight: 600;
+      color: #1f2a3a;
+    }
+
+    .pull-quote {
+      border-left: 4px solid #b7a48a;
+      background: #edeae2;
+      padding: 1.2rem 1.6rem;
+      margin: 2rem 0 2rem;
+      border-radius: 0 8px 8px 0;
+      font-style: normal;
+      color: #3b3833;
+    }
+
+    .pull-quote p {
+      margin-bottom: 0.4rem;
+      font-weight: 450;
+    }
+
+    .pull-quote .attribution {
+      font-size: 0.85rem;
+      color: #6b6560;
+      margin-top: 0.4rem;
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2.4rem 0;
+    }
+
+    .card-row .card {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 1.2rem 1.2rem 1.4rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02), 0 6px 14px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s;
+    }
+
+    .card-row .card h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: #2f2b26;
+    }
+
+    .card-row .card p {
+      font-size: 0.92rem;
+      color: #49453f;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #7a5d3e;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    a:hover {
+      color: #4b3829;
+      border-bottom-color: #9f846b;
+    }
+
+    .inline-link {
+      font-weight: 500;
+    }
+
+    .faq-summary {
+      background: #f0ece4;
+      border-radius: 14px;
+      padding: 1.6rem 1.8rem;
+      margin: 2.4rem 0 1.6rem;
+    }
+
+    .faq-summary h3 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+      color: #302c27;
+    }
+
+    .faq-summary details {
+      margin-bottom: 0.6rem;
+    }
+
+    .faq-summary summary {
+      font-weight: 460;
+      cursor: pointer;
+      color: #3f3a34;
+      padding: 0.3rem 0;
+    }
+
+    .faq-summary summary::-webkit-details-marker {
+      color: #8f7c67;
+    }
+
+    .faq-summary .answer {
+      padding: 0.2rem 0 0.6rem 1.2rem;
+      color: #504b45;
+      font-size: 0.95rem;
+    }
+
+    .visit-line {
+      margin-top: 2.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #d3cdc2;
+      font-size: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .visit-line .strong-ref {
+      font-weight: 470;
+    }
+
+    .footer-note {
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+      color: #7c756c;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 3rem 1.2rem 2.2rem;
+      }
+      .container {
+        padding: 1.5rem 1.2rem 2.5rem;
+      }
+      .card-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .faq-summary {
+        padding: 1.2rem 1.2rem;
+      }
+      .meta {
+        font-size: 0.8rem;
+      }
+      .visit-line {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .pull-quote {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>日常查询 · 对照阅读</h1>
+    <div class="sub">围绕一个关键词整理信息、延伸视角——以 <a href="https://site-jnh.com" style="color: #ddceb8; border-bottom: 1px solid #bbaa92;">金年会</a> 为例</div>
+  </div>
+
+  <div class="container">
+    <div class="meta">
+      <span>整理手记</span>
+      <span>切入角度：查询 / 对照 / 延伸</span>
+      <span>2025 · 04</span>
+    </div>
+
+    <div class="article-body">
+      <p>在日常信息浏览中，我们常常会因为一个词、一段话而产生“查一下”的念头。这种查询有时是为了确认一个名称的准确写法，有时是想了解它出现在哪些语境里，又或者只是单纯想延伸阅读，看看跟自己已有的认知是否对得上。这类操作看似简单，但实际做下来却很容易陷入零散、重复的循环——每次查询都重新开始，缺少一个可以反复对照的“整理页”。</p>
+
+      <p>这篇笔记尝试从“查询—对照—延伸”三个层次，围绕 <strong><a href="https://site-jnh.com" class="inline-link">金年会</a></strong> 这个关键词，把散落在日常搜索中的片段聚合起来。不追求全面，也不做硬性定义，更像是一个自己留着备查的卡片集，同时也方便之后做更深入的梳理。</p>
+
+      <div class="pull-quote">
+        <p>“最好的索引不在书里，而在自己认真读过并整理过的笔记里。” </p>
+        <div class="attribution">—— 信息素养札记</div>
+      </div>
+
+      <p>把查询结果整理成连贯的段落，而不是让标签页不断堆积，是我做这个页面的初衷。每次输入同一个关键词，返回的结果可能略有差异，如果只是随手点开就关闭，很难形成印象。而把重复出现的表述、常见的关联词、以及容易被忽略的细节记录下来，就能慢慢拼出一幅更有纹理的图景。</p>
+
+      <div class="card-row">
+        <div class="card">
+          <h3>✅ 查询核对</h3>
+          <p>确认名称、常见搭配、拼写习惯；避免因同音或近似词产生混淆。反复出现的高频短语也值得标注。</p>
+        </div>
+        <div class="card">
+          <h3>📎 对照阅读</h3>
+          <p>将不同来源的表述并列比较，留意措辞差异和使用场景。同一关键词在不同页面中的上下文往往能反映视角变化。</p>
+        </div>
+        <div class="card">
+          <h3>🧩 延伸线索</h3>
+          <p>从关键词出发，留意文章中提到的关联概念、数据来源或背景信息，作为下一步阅读的起点。</p>
+        </div>
+        <div class="card">
+          <h3>📝 整理归档</h3>
+          <p>将零散的浏览记录按主题归并，形成可复用的微型参考。好记性不如烂笔头，更不如结构化的笔记。</p>
+        </div>
+      </div>
+
+      <p>在实际操作中，我会把每次与 <a href="https://site-jnh.com">金年会</a> 相关的浏览结果先快速记录下来，不追求格式，只求把关键句和来源留住。等到积累到一定数量，再回过头来比对、合并、删减。这个过程本身就能加深理解——比单纯刷新页面有效得多。</p>
+
+      <div class="faq-summary">
+        <h3>❓ 常见疑问摘要</h3>
+        <details>
+          <summary>这个页面是官方介绍吗？</summary>
+          <div class="answer">不是。这是我个人为日常查询和对照阅读而整理的笔记页，内容仅代表信息梳理角度，不构成官方说明或权威定义。</div>
+        </details>
+        <details>
+          <summary>为什么选择整理这个词？</summary>
+          <div class="answer">因为重点不在于“发布”，而在于自己查阅方便。整理是对信息的二次加工，让自己下次查询时不必从头开始。</div>
+        </details>
+        <details>
+          <summary>我可以参考这些内容做延伸阅读吗？</summary>
+          <div class="answer">当然。如果你对 <a href="https://site-jnh.com">金年会</a> 这个关键词也有自己的观察，欢迎对照、补充或提出不同视角。整理本身就是一个持续迭代的过程。</div>
+        </details>
+      </div>
+
+      <p>最后想说的是，不论是查询、对照还是延伸阅读，核心都是保持一种开放且有条理的态度。不急于下结论，不轻易忽略细节，把每一次浏览都当作一次微小的积累。这个索引页也会随着新的阅读而更新——因为它本质上是一份活的手册，而不是一篇定稿。</p>
+    </div>
+
+    <div class="visit-line">
+      <span class="strong-ref">延伸访问：<a href="https://site-jnh.com">金年会</a></span>
+      <span style="font-size:0.9rem; color:#6e6760;">—— 对照 · 整理 · 保持开放</span>
+    </div>
+
+    <div class="footer-note">
+      本页为个人整理参考，不构成任何形式的指引或评价。
+    </div>
+  </div>
+
+</body>
+</html>
